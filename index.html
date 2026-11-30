@@ -41,4 +41,197 @@
     .icon-circle svg { width: 20px; height: 20px; fill: currentColor; }
     .row-text { display: flex; flex-direction: column; min-width: 0; }
     .row-main { font-size: 16px; font-weight: 500; color: #111827; word-break: break-word; }
-    .row-sub { font-size: 13px; color: #
+    .row-sub { font-size: 13px; color: #6b7280; margin-top: 2px; }
+
+    /* Expandable WhatsApp Share Form */
+    .share-form { display: none; background: #f8fafc; padding: 16px; border-radius: 14px; margin: 4px 0 12px; border: 1px solid #e2e8f0; }
+    .share-form.open { display: block; }
+    .share-form input[type="text"], .share-form input[type="email"] { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #cbd5e1; background: #ffffff; color: #111827; font-size: 14px; outline: none; }
+    .share-form input:focus { border-color: #16a34a; }
+    .section-label { font-size: 12px; color: #475569; margin: 4px 0 8px; display: block; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip input { display: none; }
+    .chip span { display: inline-block; padding: 7px 11px; border-radius: 8px; background: #ffffff; border: 1px solid #cbd5e1; color: #334155; font-size: 12px; cursor: pointer; user-select: none; transition: all 0.15s; }
+    .chip input:checked + span { background: #fa582d; border-color: #fa582d; color: #ffffff; font-weight: 600; }
+    .btn-send { width: 100%; padding: 13px; border-radius: 10px; border: none; background: #16a34a; color: #ffffff; font-weight: 600; font-size: 15px; cursor: pointer; }
+
+    /* Sticky Floating Save Contact Button */
+    .sticky-wrap { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; padding: 0 36px; z-index: 10; pointer-events: none; }
+    .btn-save { pointer-events: auto; display: block; width: 100%; padding: 16px; border-radius: 999px; background: #2d333b; color: #ffffff; text-align: center; text-decoration: none; font-size: 18px; font-weight: 600; box-shadow: 0 10px 25px rgba(0,0,0,0.22); transition: transform 0.15s; }
+    .btn-save:active { transform: scale(0.98); }
+
+    /* QR Code Modal */
+    .qr-modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 24px; }
+    .qr-modal.open { display: flex; }
+    .qr-box { background: #ffffff; width: 100%; max-width: 330px; border-radius: 24px; padding: 28px 24px; text-align: center; position: relative; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+    .qr-close { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; border: none; background: #f1f5f9; color: #475569; font-size: 20px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .qr-title { font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .qr-sub { font-size: 13px; color: #64748b; margin-bottom: 18px; }
+    .qr-frame { background: #ffffff; padding: 12px; border-radius: 16px; border: 1px solid #e2e8f0; display: inline-block; margin-bottom: 16px; }
+    .qr-frame img { width: 210px; height: 210px; display: block; }
+    .btn-copy { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.15s; }
+    .btn-copy:active { background: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Image + QR Button -->
+    <div class="hero">
+      <button type="button" class="qr-trigger" onclick="openQR()" aria-label="Show QR Code">
+        <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13-2h-2v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+      </button>
+      <img src="profile.jpg" alt="Ahmed Bakeer" onerror="this.remove(); this.parentElement.innerHTML='<div class=hero-fallback>AB</div>';">
+    </div>
+
+    <!-- Floating Company Logo -->
+    <div class="logo-card">
+      <img src="logo.png" alt="StarLink | Infinigate" onerror="this.remove(); this.parentElement.innerHTML='<div class=logo-text>STAR<span>LINK</span></div>';">
+    </div>
+
+    <!-- Name & Title -->
+    <div class="info">
+      <h1>Ahmed Bakeer</h1>
+      <div class="role">Pre-Sales Consultant</div>
+      <div class="company">StarLink - an Infinigate Group company</div>
+    </div>
+
+    <!-- Contact Actions -->
+    <div class="list">
+      <!-- Share Your Contact (WhatsApp Form) -->
+      <button type="button" class="row" onclick="toggleForm()">
+        <div class="icon-circle whatsapp">
+          <svg viewBox="0 0 24 24"><path d="M12.03 2C6.5 2 2 6.5 2 12.03c0 1.77.46 3.5 1.34 5.02L2 22l5.09-1.33a9.98 9.98 0 0 0 4.94 1.3c5.53 0 10.03-4.5 10.03-10.03S17.56 2 12.03 2zm5.84 14.16c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.93 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.77.84 2.07.99.3.15.5.23.58.35.07.13.07.73-.18 1.43z"/></svg>
+        </div>
+        <div class="row-text">
+          <span class="row-main">Share Your Contact (WhatsApp)</span>
+          <span class="row-sub">Tap to exchange details in seconds</span>
+        </div>
+      </button>
+
+      <form id="contactForm" class="share-form" onsubmit="sendToWhatsApp(event)">
+        <input type="text" id="visitorName" name="name" autocomplete="name" placeholder="Your Name *" required>
+        <input type="text" id="visitorCompany" name="organization" autocomplete="organization" placeholder="Company (Optional)">
+        <input type="email" id="visitorEmail" name="email" autocomplete="email" placeholder="Work Email (Optional)">
+
+        <span class="section-label">Solutions of Interest (Optional):</span>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="interest" value="Strata (NGFW / Panorama)"><span>Strata (NGFW)</span></label>
+          <label class="chip"><input type="checkbox" name="interest" value="Prisma SASE / Access"><span>Prisma SASE</span></label>
+          <label class="chip"><input type="checkbox" name="interest" value="Cortex (XDR / XSIAM)"><span>Cortex XDR/XSIAM</span></label>
+          <label class="chip"><input type="checkbox" name="interest" value="Prisma Cloud"><span>Prisma Cloud</span></label>
+          <label class="chip"><input type="checkbox" name="interest" value="Prisma AIRS (AI Security)"><span>Prisma AIRS</span></label>
+          <label class="chip"><input type="checkbox" name="interest" value="Idira"><span>Idira</span></label>
+          <label class="chip"><input type="checkbox" name="interest" value="Other / General"><span>Other</span></label>
+        </div>
+
+        <button type="submit" class="btn-send">Send via WhatsApp</button>
+      </form>
+
+      <!-- Email -->
+      <a href="mailto:ahmed.bakeer@starlinkme.net" class="row">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <div class="row-text">
+          <span class="row-main">ahmed.bakeer@starlinkme.net</span>
+          <span class="row-sub">Work</span>
+        </div>
+      </a>
+
+      <!-- Phone -->
+      <a href="tel:+971525497554" class="row">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div class="row-text">
+          <span class="row-main">+971 52 549 7554</span>
+          <span class="row-sub">Mobile</span>
+        </div>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/ahmed-bakeer-4a947bb5" target="_blank" rel="noopener" class="row">
+        <div class="icon-circle linkedin">
+          <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </div>
+        <div class="row-text">
+          <span class="row-main">LinkedIn Profile</span>
+          <span class="row-sub">Connect on LinkedIn</span>
+        </div>
+      </a>
+
+      <!-- Website -->
+      <a href="https://www.starlinkme.net/" target="_blank" rel="noopener" class="row">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        </div>
+        <div class="row-text">
+          <span class="row-main">www.starlinkme.net</span>
+          <span class="row-sub">Company Website</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Floating Save Contact Button -->
+  <div class="sticky-wrap">
+    <a href="contact.vcf" download="Ahmed_Bakeer.vcf" class="btn-save">Save Contact</a>
+  </div>
+
+  <!-- QR Code Modal -->
+  <div id="qrModal" class="qr-modal" onclick="if(event.target === this) closeQR()">
+    <div class="qr-box">
+      <button type="button" class="qr-close" onclick="closeQR()" aria-label="Close">&times;</button>
+      <div class="qr-title">Ahmed Bakeer</div>
+      <div class="qr-sub">Scan to open digital card</div>
+      <div class="qr-frame">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=https://ahmedbakrbakeerali.github.io/Card/" alt="QR Code">
+      </div>
+      <button type="button" id="copyBtn" class="btn-copy" onclick="copyCardLink()">Copy Card Link</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleForm() {
+      const form = document.getElementById('contactForm');
+      form.classList.toggle('open');
+      if (form.classList.contains('open')) {
+        document.getElementById('visitorName').focus();
+      }
+    }
+
+    function openQR() {
+      document.getElementById('qrModal').classList.add('open');
+    }
+
+    function closeQR() {
+      document.getElementById('qrModal').classList.remove('open');
+    }
+
+    function copyCardLink() {
+      const link = 'https://ahmedbakrbakeerali.github.io/Card/';
+      navigator.clipboard.writeText(link).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Link Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Card Link'; }, 2000);
+      });
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('visitorName').value.trim();
+      const company = document.getElementById('visitorCompany').value.trim();
+      const email = document.getElementById('visitorEmail').value.trim();
+      const selected = Array.from(document.querySelectorAll('input[name="interest"]:checked')).map(cb => cb.value);
+
+      let message = `Hi Ahmed, great meeting you at GITEX!\n\nName: ${name}`;
+      if (company) message += `\nCompany: ${company}`;
+      if (email) message += `\nEmail: ${email}`;
+      if (selected.length > 0) message += `\nInterested in: ${selected.join(', ')}`;
+
+      const url = `https://wa.me/971525497554?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    }
+  </script>
+</body>
+</html>

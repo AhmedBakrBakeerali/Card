@@ -11,12 +11,17 @@
     .avatar { width: 88px; height: 88px; border-radius: 50%; background: #3b82f6; color: #fff; font-size: 32px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
     h1 { font-size: 22px; margin-bottom: 6px; }
     .role { color: #94a3b8; font-size: 14px; margin-bottom: 24px; line-height: 1.5; }
-    .btn { display: block; width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; transition: opacity 0.2s; }
+    .btn { display: block; width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px; border: none; cursor: pointer; transition: opacity 0.2s; }
     .btn:active { opacity: 0.8; }
     .btn-primary { background: #3b82f6; color: #ffffff; }
     .btn-whatsapp { background: #22c55e; color: #ffffff; }
     .btn-secondary { background: #334155; color: #f8fafc; }
-    .note { font-size: 12px; color: #64748b; margin-top: 12px; }
+    .share-form { display: none; background: #0f172a; padding: 16px; border-radius: 14px; margin-bottom: 14px; border: 1px solid #334155; text-align: left; }
+    .share-form.open { display: block; }
+    .share-form input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 14px; outline: none; }
+    .share-form input:focus { border-color: #22c55e; }
+    .share-form input::placeholder { color: #64748b; }
+    .note { font-size: 12px; color: #64748b; margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -25,16 +30,46 @@
     <h1>Ahmed Bakeer</h1>
     <p class="role">Pre-Sales Consultant<br>StarLink - an Infinigate Group company</p>
 
-    <a href="contact.vcf" download="Ahmed_Bakeer.vcf" class="btn btn-primary">Save Contact</a>
+    <a href="contact.vcf" download="Ahmed_Bakeer.vcf" class="btn btn-primary">Save My Contact</a>
 
-    <a href="https://wa.me/971525497554?text=Hi%20Ahmed%2C%20great%20meeting%20you%20at%20GITEX!" class="btn btn-whatsapp">WhatsApp Me (GITEX)</a>
+    <button type="button" class="btn btn-whatsapp" onclick="toggleForm()">Share Your Contact (WhatsApp)</button>
+
+    <form id="contactForm" class="share-form" onsubmit="sendToWhatsApp(event)">
+      <input type="text" id="visitorName" name="name" autocomplete="name" placeholder="Your Name *" required>
+      <input type="text" id="visitorCompany" name="organization" autocomplete="organization" placeholder="Company (Optional)">
+      <input type="email" id="visitorEmail" name="email" autocomplete="email" placeholder="Work Email (Optional)">
+      <button type="submit" class="btn btn-whatsapp" style="margin-bottom: 0;">Send via WhatsApp</button>
+    </form>
 
     <a href="mailto:ahmed.bakeer@starlinkme.net" class="btn btn-secondary">Send Email</a>
 
     <a href="https://www.starlinkme.net/" target="_blank" rel="noopener" class="btn btn-secondary">Company Website</a>
 
-    <p class="note">Tap "WhatsApp Me" to exchange numbers instantly.</p>
+    <p class="note">Tap "Share Your Contact" to exchange details in seconds.</p>
   </div>
+
+  <script>
+    function toggleForm() {
+      const form = document.getElementById('contactForm');
+      form.classList.toggle('open');
+      if (form.classList.contains('open')) {
+        document.getElementById('visitorName').focus();
+      }
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('visitorName').value.trim();
+      const company = document.getElementById('visitorCompany').value.trim();
+      const email = document.getElementById('visitorEmail').value.trim();
+
+      let message = `Hi Ahmed, great meeting you at GITEX!\n\nName: ${name}`;
+      if (company) message += `\nCompany: ${company}`;
+      if (email) message += `\nEmail: ${email}`;
+
+      const url = `https://wa.me/971525497554?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    }
+  </script>
 </body>
-</html> 
- 
+</html>

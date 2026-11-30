@@ -18,9 +18,14 @@
     .btn-secondary { background: #334155; color: #f8fafc; }
     .share-form { display: none; background: #0f172a; padding: 16px; border-radius: 14px; margin-bottom: 14px; border: 1px solid #334155; text-align: left; }
     .share-form.open { display: block; }
-    .share-form input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 14px; outline: none; }
+    .share-form input[type="text"], .share-form input[type="email"] { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 14px; outline: none; }
     .share-form input:focus { border-color: #22c55e; }
     .share-form input::placeholder { color: #64748b; }
+    .section-label { font-size: 12px; color: #94a3b8; margin: 4px 0 8px; display: block; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .chip input { display: none; }
+    .chip span { display: inline-block; padding: 7px 11px; border-radius: 8px; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; font-size: 12px; cursor: pointer; transition: all 0.15s; user-select: none; }
+    .chip input:checked + span { background: #fa582d; border-color: #fa582d; color: #ffffff; font-weight: 600; }
     .note { font-size: 12px; color: #64748b; margin-top: 8px; }
   </style>
 </head>
@@ -38,6 +43,17 @@
       <input type="text" id="visitorName" name="name" autocomplete="name" placeholder="Your Name *" required>
       <input type="text" id="visitorCompany" name="organization" autocomplete="organization" placeholder="Company (Optional)">
       <input type="email" id="visitorEmail" name="email" autocomplete="email" placeholder="Work Email (Optional)">
+
+      <span class="section-label">Palo Alto Networks Interest (Optional):</span>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="interest" value="Strata (NGFW / Panorama)"><span>Strata (NGFW)</span></label>
+        <label class="chip"><input type="checkbox" name="interest" value="Prisma SASE / Access"><span>Prisma SASE</span></label>
+        <label class="chip"><input type="checkbox" name="interest" value="Cortex (XDR / XSIAM)"><span>Cortex XDR/XSIAM</span></label>
+        <label class="chip"><input type="checkbox" name="interest" value="Prisma Cloud"><span>Prisma Cloud</span></label>
+        <label class="chip"><input type="checkbox" name="interest" value="Prisma AIRS (AI Security)"><span>Prisma AIRS</span></label>
+        <label class="chip"><input type="checkbox" name="interest" value="Other / General"><span>Other</span></label>
+      </div>
+
       <button type="submit" class="btn btn-whatsapp" style="margin-bottom: 0;">Send via WhatsApp</button>
     </form>
 
@@ -62,10 +78,12 @@
       const name = document.getElementById('visitorName').value.trim();
       const company = document.getElementById('visitorCompany').value.trim();
       const email = document.getElementById('visitorEmail').value.trim();
+      const selected = Array.from(document.querySelectorAll('input[name="interest"]:checked')).map(cb => cb.value);
 
       let message = `Hi Ahmed, great meeting you at GITEX!\n\nName: ${name}`;
       if (company) message += `\nCompany: ${company}`;
       if (email) message += `\nEmail: ${email}`;
+      if (selected.length > 0) message += `\nInterested in: ${selected.join(', ')}`;
 
       const url = `https://wa.me/971525497554?text=${encodeURIComponent(message)}`;
       window.location.href = url;

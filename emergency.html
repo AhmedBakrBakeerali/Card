@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Emergency Contact | اتصال طوارئ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 16px; }
+    .card { background: #ffffff; width: 100%; max-width: 400px; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.1); border: 2px solid #dc2626; }
+    .header { background: #dc2626; color: #ffffff; padding: 24px 20px; text-align: center; }
+    .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 6px; letter-spacing: 0.3px; }
+    .header p { font-size: 15px; opacity: 0.95; line-height: 1.5; }
+    .ar { direction: rtl; font-family: Tahoma, Arial, sans-serif; margin-top: 6px; font-weight: 600; }
+    .body { padding: 24px 20px; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; margin-bottom: 14px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 16px; border: none; cursor: pointer; transition: transform 0.15s; text-align: center; }
+    .btn:active { transform: scale(0.98); }
+    .btn-call { background: #0f172a; color: #ffffff; }
+    .btn-call-alt { background: #334155; color: #ffffff; }
+    .btn-loc { background: #16a34a; color: #ffffff; }
+    .sub-num { display: block; font-size: 13px; font-weight: 400; opacity: 0.85; margin-top: 2px; }
+    .note { font-size: 12px; color: #64748b; text-align: center; margin-top: 8px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>EMERGENCY CONTACT</h1>
+      <p>If this child is lost, please contact her parents immediately.</p>
+      <p class="ar">في حالة العثور على هذه الطفلة، يرجى الاتصال بوالديها فوراً</p>
+    </div>
+
+    <div class="body">
+      <!-- Call Father -->
+      <a href="tel:+971525497554" class="btn btn-call">
+        <div>
+          📞 Call Father | اتصل بالأب
+          <span class="sub-num">+971 52 549 7554</span>
+        </div>
+      </a>
+
+      <!-- Call Mother (Replace with actual number) -->
+      <a href="tel:+971500000000" class="btn btn-call-alt">
+        <div>
+          📞 Call Mother | اتصل بالأم
+          <span class="sub-num">+971 50 000 0000</span>
+        </div>
+      </a>
+
+      <!-- Share Live GPS Location via WhatsApp -->
+      <button type="button" id="locBtn" class="btn btn-loc" onclick="shareLocation()">
+        <div>
+          📍 Send Current Location (WhatsApp)
+          <span class="sub-num">أرسل موقعك الحالي عبر واتساب</span>
+        </div>
+      </button>
+
+      <p class="note">UAE Emergency: Police 999 | Ambulance 998</p>
+    </div>
+  </div>
+
+  <script>
+    function shareLocation() {
+      const btn = document.getElementById('locBtn');
+      const phone = '971525497554';
+
+      if (!navigator.geolocation) {
+        window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent('Urgent: I found your child. Please call me back.')}`;
+        return;
+      }
+
+      btn.innerHTML = '<div>Getting location... جاري تحديد الموقع</div>';
+
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          const mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+          const msg = `URGENT: I found your child. Here is my exact location:\n${mapsLink}`;
+          window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+        },
+        () => {
+          const msg = 'URGENT: I found your child. Please call me back immediately.';
+          window.location.href = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+  </script>
+</body>
+</html>
